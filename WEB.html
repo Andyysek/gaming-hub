@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMING HUB</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080808;
+    color: white;
+}
+<div class="card" onclick="openSteam('Grand Theft Auto VI')">
+<div class="card" onclick="openSteam('FiveM')">
+<div class="card" onclick="openSteam('Train Simulator Classic')">
+<div class="card" onclick="openSteam('Emergency')">
+<div class="card" onclick="openSteam('Red Dead Redemption 2')">
+:root {
+    --red: #e50914;
+    --dark: #111;
+    --card: #181818;
+}
+
+header {
+    background: rgba(12,12,12,0.97);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 2px solid var(--red);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--red);
+}
+
+.page {
+    display: none;
+    animation: fade 0.4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    min-height: 430px;
+    padding: 100px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        linear-gradient(90deg, #080808 5%, rgba(8,8,8,.75)),
+        radial-gradient(circle at 80% 50%, #650008, #160000 45%, #080808 75%);
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    color: #ccc;
+    max-width: 550px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.button {
+    display: inline-block;
+    width: fit-content;
+    padding: 14px 25px;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #b90009;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #e5091455;
+}
+
+.container {
+    padding: 55px 7%;
+}
+
+.section-title {
+    font-size: 29px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--red);
+    padding-left: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #292929;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--red);
+    box-shadow: 0 10px 30px #e5091420;
+}
+
+.card-image {
+    height: 150px;
+    background: linear-gradient(135deg, #330006, #151515);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    color: #aaa;
+    line-height: 1.5;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.card-content a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.card-content a:hover {
+    color: white;
+}
+
+.badge {
+    display: inline-block;
+    background: #e5091420;
+    color: #ff454d;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.page-heading {
+    padding: 65px 7%;
+    background: linear-gradient(100deg, #300006, #101010 70%);
+    border-bottom: 1px solid #333;
+}
+
+.page-heading h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #bbb;
+}
+
+.search {
+    width: 100%;
+    max-width: 450px;
+    padding: 14px;
+    margin-bottom: 30px;
+    background: #171717;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: var(--red);
+}
+
+footer {
+    background: #101010;
+    border-top: 2px solid var(--red);
+    padding: 35px;
+    text-align: center;
+    color: #888;
+    margin-top: 40px;
+}
+
+footer span {
+    color: var(--red);
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    .container {
+        padding: 35px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GAMING<span>HUB</span></div>
+
+    <nav>
+        <a class="active" onclick="showPage('home', this)">Domů</a>
+        <a onclick="showPage('games', this)">Hry</a>
+        <a onclick="showPage('playstation', this)">PlayStation</a>
+        <a onclick="showPage('fivem', this)">FiveM RP</a>
+        <a onclick="showPage('news', this)">Novinky</a>
+        <a onclick="showPage('websites', this)">Herní weby</a>
+    </nav>
+</header>
+
+
+<!-- DOMŮ -->
+<div id="home" class="page active">
+
+    <section class="hero">
+        <h1>VÍTEJ V <span>GAMING HUB</span></h1>
+        <p>
+            Herní svět na jednom místě. Objevuj nové hry,
+            sleduj herní novinky a zůstaň v obraze.
+        </p>
+
+        <button class="button" onclick="showPage('games')">
+            PROZKOUMAT HRY →
+        </button>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Vybrané kategorie</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-image">🎮</div>
+                <div class="card-content">
+                    <span class="badge">PLAYSTATION</span>
+                    <h3>PlayStation svět</h3>
+                    <p>Novinky, hry a informace ze světa PlayStation.</p>
+                    <a onclick="showPage('playstation')">ZOBRAZIT →</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🚔</div>
+                <div class="card-content">
+                    <span class="badge">ROLEPLAY</span>
+                    <h3>FiveM Roleplay</h3>
+                    <p>České RP, GTA servery a informace o FiveM.</p>
+                    <a onclick="showPage('fivem')">ZOBRAZIT →</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">📰</div>
+                <div class="card-content">
+                    <span class="badge">NOVINKY</span>
+                    <h3>Herní novinky</h3>
+                    <p>Co se děje ve světě počítačových a konzolových her.</p>
+                    <a onclick="showPage('news')">ZOBRAZIT →</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+
+<!-- HRY -->
+<div id="games" class="page">
+
+    <section class="page-heading">
+        <h1>HERNÍ KNIHOVNA</h1>
+        <p>Objev hry, které stojí za pozornost.</p>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Všechny hry</h2>
+
+        <input class="search" type="text"
+        placeholder="Hledat hru..."
+        onkeyup="searchCards(this)">
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-image">🚗</div>
+                <div class="card-content">
+                    <h3>GTA V</h3>
+                    <p>Otevřený svět, akce a online režim.</p>
+                    <span class="badge">ROCKSTAR GAMES</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🌆</div>
+                <div class="card-content">
+                    <h3>GTA VI</h3>
+                    <p>Nová kapitola série Grand Theft Auto.</p>
+                    <span class="badge">PŘIPRAVOVANÁ HRA</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🚔</div>
+                <div class="card-content">
+                    <h3>FiveM</h3>
+                    <p>Multiplayerové servery a roleplay v GTA V.</p>
+                    <span class="badge">ROLEPLAY</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🚆</div>
+                <div class="card-content">
+                    <h3>Train Simulator</h3>
+                    <p>Simulace řízení vlaků a železniční dopravy.</p>
+                    <span class="badge">SIMULÁTOR</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🚒</div>
+                <div class="card-content">
+                    <h3>Emergency</h3>
+                    <p>Simulace záchranných a bezpečnostních složek.</p>
+                    <span class="badge">SIMULÁTOR</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">⚔️</div>
+                <div class="card-content">
+                    <h3>Red Dead Redemption 2</h3>
+                    <p>Dobrodružství v rozsáhlém westernovém světě.</p>
+                    <span class="badge">ROCKSTAR GAMES</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+
+<!-- PLAYSTATION -->
+<div id="playstation" class="page">
+
+    <section class="page-heading">
+        <h1>PLAYSTATION</h1>
+        <p>Všechno důležité ze světa konzolí PlayStation.</p>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">PlayStation svět</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-image">🎮</div>
+                <div class="card-content">
+                    <h3>PlayStation Blog</h3>
+                    <p>Oficiální novinky, oznámení a informace od Sony.</p>
+                    <a href="https://blog.playstation.com/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🕹️</div>
+                <div class="card-content">
+                    <h3>PlayStation Store</h3>
+                    <p>Digitální hry, doplňky a další obsah.</p>
+                    <a href="https://store.playstation.com/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+
+<!-- FIVEM -->
+<div id="fivem" class="page">
+
+    <section class="page-heading">
+        <h1>FIVEM ROLEPLAY</h1>
+        <p>Svět GTA RP, českých serverů a komunit.</p>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">FiveM</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-image">🚔</div>
+                <div class="card-content">
+                    <h3>FiveM</h3>
+                    <p>Oficiální stránky platformy FiveM.</p>
+                    <a href="https://fivem.net/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🌐</div>
+                <div class="card-content">
+                    <h3>Cfx.re</h3>
+                    <p>Komunita a informace o platformě Cfx.re.</p>
+                    <a href="https://forum.cfx.re/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+
+<!-- NOVINKY -->
+<div id="news" class="page">
+
+    <section class="page-heading">
+        <h1>HERNÍ NOVINKY</h1>
+        <p>Sleduj aktuální dění ve světě gamingu.</p>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Herní magazíny</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-image">📰</div>
+                <div class="card-content">
+                    <h3>INDIAN</h3>
+                    <p>Český herní magazín, recenze a herní novinky.</p>
+                    <a href="https://indian-tv.cz/" target="_blank" rel="noopener noreferrer">
+                        ČÍST NOVINKY →
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🎮</div>
+                <div class="card-content">
+                    <h3>Rockstar Games</h3>
+                    <p>Oficiální informace o hrách Rockstar Games.</p>
+                    <a href="https://www.rockstargames.com/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">💻</div>
+                <div class="card-content">
+                    <h3>Steam</h3>
+                    <p>Herní novinky, nabídky a nové hry.</p>
+                    <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+
+<!-- HERNÍ WEBY -->
+<div id="websites" class="page">
+
+    <section class="page-heading">
+        <h1>HERNÍ WEBY</h1>
+        <p>Užitečné herní stránky na jednom místě.</p>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Oblíbené herní weby</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-image">🎮</div>
+                <div class="card-content">
+                    <h3>PlayStation Blog</h3>
+                    <p>Oficiální PlayStation novinky.</p>
+                    <a href="https://blog.playstation.com/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🚗</div>
+                <div class="card-content">
+                    <h3>Rockstar Games</h3>
+                    <p>Oficiální web herního studia Rockstar.</p>
+                    <a href="https://www.rockstargames.com/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">📰</div>
+                <div class="card-content">
+                    <h3>INDIAN</h3>
+                    <p>Český herní magazín.</p>
+                    <a href="https://indian-tv.cz/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">💻</div>
+                <div class="card-content">
+                    <h3>Steam</h3>
+                    <p>Digitální obchod s počítačovými hrami.</p>
+                    <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">🚔</div>
+                <div class="card-content">
+                    <h3>FiveM</h3>
+                    <p>Oficiální stránky FiveM.</p>
+                    <a href="https://fivem.net/" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">▶️</div>
+                <div class="card-content">
+                    <h3>YouTube Gaming</h3>
+                    <p>Herní videa, streamy a obsah od tvůrců.</p>
+                    <a href="https://www.youtube.com/gaming" target="_blank" rel="noopener noreferrer">
+                        NAVŠTÍVIT WEB →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+
+<footer>
+    <p>© 2026 <span>GAMING HUB</span> | Herní svět na jednom místě</p>
+</footer>
+
+
+<script>
+
+function showPage(pageId, clickedLink) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    document.querySelectorAll("nav a").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    if (clickedLink) {
+        clickedLink.classList.add("active");
+    } else {
+        document.querySelectorAll("nav a").forEach(link => {
+            if (link.getAttribute("onclick")?.includes(pageId)) {
+                link.classList.add("active");
+            }
+        });
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+function searchCards(input) {
+
+    const searchText = input.value.toLowerCase();
+
+    const cards = document.querySelectorAll("#games .card");
+
+    cards.forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+
+        if (text.includes(searchText)) {
+            card.style.display = "";
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
